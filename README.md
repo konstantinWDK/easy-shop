@@ -16,6 +16,10 @@ Pensado para levantar nuevas tiendas en minutos y gestionar múltiples tiendas d
 
 ## 🚀 Instalación rápida con Docker Compose
 
+> 📖 Consulta la guía completa paso a paso en [**`docs/INSTALLATION.md`**](docs/INSTALLATION.md) y el historial de versiones en [**`CHANGELOG.md`**](CHANGELOG.md).
+
+**Base de datos automática**: al arrancar el contenedor (`docker-entrypoint.sh`), Easy Shop ejecuta automáticamente `prisma db push` para crear y actualizar todas las tablas en PostgreSQL.
+
 1. Clona el repositorio y configura `.env`:
    ```bash
    cp .env.example .env
