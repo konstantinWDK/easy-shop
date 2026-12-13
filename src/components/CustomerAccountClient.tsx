@@ -1,16 +1,18 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
 export function CustomerAuthForms({ csrfToken }: { csrfToken: string }) {
   const router = useRouter();
+  const formStartedAtRef = useRef<number>(Date.now());
   const [loginEmail, setLoginEmail] = useState("");
   const [loginPassword, setLoginPassword] = useState("");
   const [regFirstName, setRegFirstName] = useState("");
   const [regLastName, setRegLastName] = useState("");
   const [regEmail, setRegEmail] = useState("");
   const [regPassword, setRegPassword] = useState("");
+  const [regWebsite, setRegWebsite] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -57,6 +59,8 @@ export function CustomerAuthForms({ csrfToken }: { csrfToken: string }) {
           email: regEmail,
           password: regPassword,
           csrfToken,
+          website: regWebsite,
+          formStartedAt: formStartedAtRef.current,
         }),
       });
       const data = await res.json();
@@ -151,6 +155,18 @@ export function CustomerAuthForms({ csrfToken }: { csrfToken: string }) {
           </div>
 
           <div className="grid grid-cols-2 gap-3">
+            <div className="hidden" aria-hidden="true">
+              <label htmlFor="reg-website">Sitio web</label>
+              <input
+                id="reg-website"
+                name="website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={regWebsite}
+                onChange={(e) => setRegWebsite(e.target.value)}
+              />
+            </div>
             <div className="space-y-1.5">
               <label className="block text-xs font-bold text-slate-700">Nombre</label>
               <input
