@@ -27,7 +27,12 @@ git clone https://github.com/konstantinWDK/easy-shop.git
 cd easy-shop
 ```
 
-### Paso 2: Configurar variables de entorno
+### Paso 2: Configurar variables de entorno (asistente interactivo)
+Puedes usar el asistente CLI para generar `.env`, las claves secretas aleatorias y la ruta secreta del admin automáticamente:
+```bash
+npm run setup
+```
+O hacerlo manualmente copiando `.env.example`:
 ```bash
 cp .env.example .env
 ```
@@ -61,11 +66,12 @@ En pocos segundos la tienda estará escuchando en `http://localhost:3000` (y el 
 
 ---
 
-## 5. Primeros pasos tras instalar
-1. Entra al panel admin (`https://tutienda.com/panel-admin`).
-2. Ve a **Ajustes → Apariencia y Tienda** (`/admin/store`) para configurar el nombre, eslogan, logotipo, colores y textos de tu tienda.
-3. Ve a **Ajustes → Correo** (`/admin/crm/smtp`) para configurar SMTP/IMAP.
-4. Añade tus credenciales de **PayPal** en las variables de entorno (`PAYPAL_MODE`, `PAYPAL_LIVE_CLIENT_ID`, `PAYPAL_LIVE_CLIENT_SECRET`, `PAYPAL_LIVE_WEBHOOK_ID`).
+## 5. Asistente web de primera instalación (`/setup`) y primeros pasos
+1. Al entrar por primera vez a tu tienda (`/setup` o al intentar abrir el panel admin `NEXT_PUBLIC_ADMIN_PATH`), **Easy Shop** detecta que aún no hay ningún administrador en PostgreSQL y abre el **Asistente de Instalación**.
+2. Configura el nombre de la tienda, colores, email de contacto y crea tu usuario **Administrador** (contraseña hasheada con `scrypt`).
+3. Al finalizar, el asistente te muestra el enlace exacto de tu panel admin (`https://tutienda.com/panel-admin` o el `NEXT_PUBLIC_ADMIN_PATH` que hayas elegido) y **se bloquea permanentemente** por seguridad.
+4. Dentro del panel, ve a **Ajustes → Apariencia y Tienda** (`/admin/store`) para personalizar logotipo/textos y a **Ajustes → Correo** (`/admin/crm/smtp`) para SMTP/IMAP.
+5. Añade tus credenciales de **PayPal** en las variables de entorno (`PAYPAL_MODE`, `PAYPAL_LIVE_CLIENT_ID`, `PAYPAL_LIVE_CLIENT_SECRET`, `PAYPAL_LIVE_WEBHOOK_ID`).
 
 ---
 

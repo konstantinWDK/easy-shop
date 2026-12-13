@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import seoMapData from "@/lib/seo-redirects-map.json";
+import { adminUrl } from "@/lib/urls";
 
 export const dynamic = "force-dynamic";
 
@@ -101,7 +102,7 @@ export default function AdminSeoRedirectsPage({
           >
             📄 Ver Nuevo /sitemap.xml
           </Link>
-          <form method="GET" action="/panel-jmax-8f4k9x/seo" className="flex items-center gap-2">
+          <form method="GET" action={adminUrl("/seo")} className="flex items-center gap-2">
             <input
               type="search"
               name="q"
@@ -166,9 +167,9 @@ export default function AdminSeoRedirectsPage({
             <div className="flex gap-2">
               {page > 1 && (
                 <Link
-                  href={`/panel-jmax-8f4k9x/seo?page=${page - 1}${
+                  href={adminUrl(`/seo?page=${page - 1}${
                     q ? `&q=${encodeURIComponent(q)}` : ""
-                  }`}
+                  }`)}
                   className="px-3 py-1.5 rounded-lg border border-slate-300 font-bold"
                 >
                   ← Anterior
@@ -176,9 +177,9 @@ export default function AdminSeoRedirectsPage({
               )}
               {page < totalPages && (
                 <Link
-                  href={`/panel-jmax-8f4k9x/seo?page=${page + 1}${
+                  href={adminUrl(`/seo?page=${page + 1}${
                     q ? `&q=${encodeURIComponent(q)}` : ""
-                  }`}
+                  }`)}
                   className="px-3 py-1.5 rounded-lg border border-slate-300 font-bold"
                 >
                   Siguiente →

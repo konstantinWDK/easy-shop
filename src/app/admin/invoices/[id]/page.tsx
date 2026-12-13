@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { PrintInvoiceButton } from "@/components/PrintInvoiceButton";
+import { adminUrl } from "@/lib/urls";
 
 export const dynamic = "force-dynamic";
 
@@ -42,7 +43,7 @@ export default async function InvoiceDetailPage({
     <div className="max-w-4xl mx-auto space-y-6">
       <div className="no-print flex items-center justify-between">
         <Link
-          href="/panel-jmax-8f4k9x/invoices"
+          href={adminUrl("/invoices")}
           className="text-xs font-bold text-slate-600 hover:text-slate-900"
         >
           ← Volver al listado de facturas

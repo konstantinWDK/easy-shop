@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 
-const ADMIN = process.env.NEXT_PUBLIC_ADMIN_PATH || "/panel-jmax-8f4k9x";
+const ADMIN = process.env.NEXT_PUBLIC_ADMIN_PATH || "/panel-admin";
 
 interface AeOrder {
   orderId: string;

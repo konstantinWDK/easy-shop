@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { getOrCreateCsrfToken, requireAdminSession } from "@/lib/auth-server";
 import { AdminLoginGate, AdminLogoutButton } from "@/components/AdminLoginGate";
 import { adminUrl } from "@/lib/urls";
@@ -18,6 +19,10 @@ export default async function AdminLayout({
   const csrfToken = getOrCreateCsrfToken();
 
   if (!session) {
+    const employeeCount = await prisma.employee.count().catch(() => 1);
+    if (employeeCount === 0) {
+      redirect("/setup");
+    }
     return <AdminLoginGate csrfToken={csrfToken} />;
   }
 

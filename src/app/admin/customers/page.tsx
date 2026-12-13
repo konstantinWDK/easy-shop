@@ -85,7 +85,7 @@ export default async function AdminCustomersPage({
           </p>
         </div>
 
-        <form method="GET" action="/panel-jmax-8f4k9x/customers" className="flex items-center gap-2">
+        <form method="GET" action={adminUrl("/customers")} className="flex items-center gap-2">
           <input
             type="search"
             name="q"
@@ -168,9 +168,9 @@ export default async function AdminCustomersPage({
             <div className="flex gap-2">
               {page > 1 && (
                 <Link
-                  href={`/panel-jmax-8f4k9x/customers?page=${page - 1}${
+                  href={adminUrl(`/customers?page=${page - 1}${
                     q ? `&q=${encodeURIComponent(q)}` : ""
-                  }`}
+                  }`)}
                   className="px-3 py-1.5 rounded-lg border border-slate-300 font-bold"
                 >
                   ← Anterior
@@ -178,9 +178,9 @@ export default async function AdminCustomersPage({
               )}
               {page < totalPages && (
                 <Link
-                  href={`/panel-jmax-8f4k9x/customers?page=${page + 1}${
+                  href={adminUrl(`/customers?page=${page + 1}${
                     q ? `&q=${encodeURIComponent(q)}` : ""
-                  }`}
+                  }`)}
                   className="px-3 py-1.5 rounded-lg border border-slate-300 font-bold"
                 >
                   Siguiente →

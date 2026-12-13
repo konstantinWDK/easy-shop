@@ -8,6 +8,7 @@
     "dev:local": "next dev -H 127.0.0.1 -p 3000",
     "build": "prisma generate && next build",
     "start": "next start -H 0.0.0.0 -p 3000",
+    "setup": "node scripts/setup.mjs",
     "db:push": "prisma db push",
     "db:studio": "prisma studio",
     "migrate:prestashop": "tsx scripts/migrate-prestashop.ts",

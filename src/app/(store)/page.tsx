@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { getOrCreateCsrfToken } from "@/lib/auth-server";
@@ -22,6 +23,11 @@ interface StorePageProps {
 }
 
 export default async function EasyShopHomePage({ searchParams }: StorePageProps) {
+  const employeeCount = await prisma.employee.count().catch(() => -1);
+  if (employeeCount === 0) {
+    redirect("/setup");
+  }
+
   const q = searchParams?.q?.trim() || "";
   const page = Math.max(1, Number(searchParams?.page || 1) || 1);
   const perPage = 24;

@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
+import { adminUrl } from "@/lib/urls";
 
 export const dynamic = "force-dynamic";
 
@@ -107,7 +108,7 @@ export default async function AdminInvoicesPage({
                     </td>
                     <td className="px-4 py-3">
                       <Link
-                        href={`/panel-jmax-8f4k9x/invoices/${inv.id}`}
+                        href={adminUrl(`/invoices/${inv.id}`)}
                         className="text-brand-600 font-bold hover:underline"
                       >
                         Ver / Imprimir PDF →
@@ -128,7 +129,7 @@ export default async function AdminInvoicesPage({
             <div className="flex gap-2">
               {page > 1 && (
                 <Link
-                  href={`/panel-jmax-8f4k9x/invoices?page=${page - 1}`}
+                  href={adminUrl(`/invoices?page=${page - 1}`)}
                   className="px-3 py-1.5 rounded-lg border border-slate-300 font-bold"
                 >
                   ← Anterior
@@ -136,7 +137,7 @@ export default async function AdminInvoicesPage({
               )}
               {page < totalPages && (
                 <Link
-                  href={`/panel-jmax-8f4k9x/invoices?page=${page + 1}`}
+                  href={adminUrl(`/invoices?page=${page + 1}`)}
                   className="px-3 py-1.5 rounded-lg border border-slate-300 font-bold"
                 >
                   Siguiente →

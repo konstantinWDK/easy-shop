@@ -72,20 +72,20 @@ export default async function AdminDashboardPage({ searchParams }: { searchParam
   }
 
   const cards = [
-    { label: "Productos Migrados", value: stats.products, href: "/panel-jmax-8f4k9x/products" },
-    { label: "Fotos de Productos", value: stats.images, href: "/panel-jmax-8f4k9x/products" },
-    { label: "Categorías", value: stats.categories, href: "/panel-jmax-8f4k9x/categories" },
-    { label: "Clientes", value: stats.customers, href: "/panel-jmax-8f4k9x/customers" },
-    { label: "Pedidos Totales", value: stats.orders, href: "/panel-jmax-8f4k9x/orders" },
-    { label: "Facturas Emitidas", value: stats.invoices, href: "/panel-jmax-8f4k9x/invoices" },
-    { label: "Trabajadores", value: stats.employees, href: "/panel-jmax-8f4k9x/employees" },
+    { label: "Productos Migrados", value: stats.products, href: adminUrl("/products") },
+    { label: "Fotos de Productos", value: stats.images, href: adminUrl("/products") },
+    { label: "Categorías", value: stats.categories, href: adminUrl("/categories") },
+    { label: "Clientes", value: stats.customers, href: adminUrl("/customers") },
+    { label: "Pedidos Totales", value: stats.orders, href: adminUrl("/orders") },
+    { label: "Facturas Emitidas", value: stats.invoices, href: adminUrl("/invoices") },
+    { label: "Trabajadores", value: stats.employees, href: adminUrl("/employees") },
     {
       label: "Facturación Histórica",
       value: `${stats.revenueTotal.toLocaleString("es-ES", {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2,
       })} €`,
-      href: "/panel-jmax-8f4k9x/invoices",
+      href: adminUrl("/invoices"),
     },
     {
       label: "Pasarela PayPal",
@@ -121,7 +121,7 @@ export default async function AdminDashboardPage({ searchParams }: { searchParam
         <div className="p-5 border-b border-slate-100 flex items-center justify-between">
           <h2 className="text-sm font-extrabold text-slate-900">Últimos Pedidos</h2>
           <Link
-            href="/panel-jmax-8f4k9x/orders"
+            href={adminUrl("/orders")}
             className="text-xs font-bold text-brand-600 hover:underline"
           >
             Ver todos los pedidos →
