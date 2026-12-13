@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { requireAdminSession, validateAdminCsrf } from "@/lib/auth-server";
+import { checkCoreUpdate } from "@/lib/core-update";
 
 export interface FleetTarget {
   uuid: string;
@@ -25,6 +26,7 @@ function parseTargets(): FleetTarget[] {
 
 const DeploySchema = z.object({
   csrfToken: z.string().min(10),
+  mode: z.enum(["self", "fleet"]).default("fleet"),
   uuid: z.string().trim().min(6).max(64).optional(),
 });
 
@@ -32,10 +34,15 @@ export async function GET() {
   if (!requireAdminSession()) {
     return NextResponse.json({ error: "No autorizado" }, { status: 401 });
   }
-  const configured = Boolean(process.env.COOLIFY_URL && process.env.COOLIFY_API_TOKEN);
+  const [core, targets] = await Promise.all([
+    checkCoreUpdate(),
+    Promise.resolve(parseTargets()),
+  ]);
+  const fleetConfigured = Boolean(process.env.COOLIFY_URL && process.env.COOLIFY_API_TOKEN);
   return NextResponse.json({
-    configured,
-    targets: parseTargets(),
+    core,
+    fleetConfigured,
+    targets,
   });
 }
 
@@ -50,6 +57,58 @@ export async function POST(req: NextRequest) {
   }
   if (!validateAdminCsrf(parsed.data.csrfToken)) {
     return NextResponse.json({ error: "CSRF inválido" }, { status: 403 });
+  }
+
+  if (parsed.data.mode === "self") {
+    const ghRepo = process.env.GITHUB_SYNC_REPO;
+    const ghToken = process.env.GITHUB_SYNC_TOKEN;
+    const ghWorkflow = process.env.GITHUB_SYNC_WORKFLOW || "sync-upstream.yml";
+    if (ghRepo && ghToken) {
+      const res = await fetch(
+        `https://api.github.com/repos/${ghRepo}/actions/workflows/${encodeURIComponent(ghWorkflow)}/dispatches`,
+        {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${ghToken}`,
+            Accept: "application/vnd.github+json",
+            "Content-Type": "application/json",
+            "User-Agent": "easy-shop-updater",
+          },
+          body: JSON.stringify({ ref: process.env.GITHUB_SYNC_BRANCH || "main" }),
+        }
+      );
+      if (!res.ok) {
+        const txt = await res.text().catch(() => "");
+        return NextResponse.json(
+          { error: `GitHub Actions devolvió HTTP ${res.status}: ${txt.slice(0, 180)}` },
+          { status: 502 }
+        );
+      }
+      return NextResponse.json({
+        ok: true,
+        selfMessage: "Sincronización con Easy Shop y despliegue iniciados en GitHub Actions.",
+      });
+    }
+
+    const webhook = process.env.COOLIFY_DEPLOY_WEBHOOK;
+    if (webhook) {
+      const res = await fetch(webhook, { method: "POST" });
+      if (!res.ok) {
+        return NextResponse.json(
+          { error: `El webhook de Coolify devolvió HTTP ${res.status}` },
+          { status: 502 }
+        );
+      }
+      return NextResponse.json({
+        ok: true,
+        selfMessage: "Actualización y redespliegue de la tienda iniciados en Coolify.",
+      });
+    }
+
+    return NextResponse.json(
+      { error: "Configura GITHUB_SYNC_REPO + GITHUB_SYNC_TOKEN o COOLIFY_DEPLOY_WEBHOOK para actualizar con un clic." },
+      { status: 503 }
+    );
   }
 
   const baseUrl = (process.env.COOLIFY_URL || "").replace(/\/+$/, "");

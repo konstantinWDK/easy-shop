@@ -1,0 +1,32 @@
+name: Sync from Easy Shop Core
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout store repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Merge updates from Easy Shop upstream
+        run: |
+          git config user.name "easy-shop-bot"
+          git config user.email "bot@easy-shop.local"
+          git remote add upstream https://github.com/konstantinWDK/easy-shop.git || true
+          git fetch upstream main
+          git merge upstream/main --allow-unrelated-histories -X ours --no-edit || {
+            git checkout --ours src/app/\(store\)/page.tsx src/components/StoreHeader.tsx src/components/StoreFooter.tsx src/app/layout.tsx src/lib/legal-pages.ts 2>/dev/null || true
+            git commit --no-edit
+          }
+          git push origin main
+
+      - name: Trigger Coolify redeploy
+        if: ${{ secrets.COOLIFY_DEPLOY_WEBHOOK != '' }}
+        run: curl -fsS -X POST "${{ secrets.COOLIFY_DEPLOY_WEBHOOK }}"
