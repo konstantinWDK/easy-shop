@@ -1,7 +1,6 @@
 import React from "react";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
-import { maskDni, maskEmail, maskPhone } from "@/lib/security";
 import { adminUrl } from "@/lib/urls";
 
 export const dynamic = "force-dynamic";
@@ -109,7 +108,7 @@ export default async function AdminCustomersPage({
               <tr>
                 <th className="px-4 py-3">ID (PS)</th>
                 <th className="px-4 py-3">Cliente</th>
-                <th className="px-4 py-3">Email (Protegido)</th>
+                <th className="px-4 py-3">Email</th>
                 <th className="px-4 py-3">DNI / Teléfono</th>
                 <th className="px-4 py-3">Ciudad Principal</th>
                 <th className="px-4 py-3">Direcciones</th>
@@ -136,11 +135,11 @@ export default async function AdminCustomersPage({
                         </span>
                       )}
                     </td>
-                    <td className="px-4 py-3 text-slate-600">{maskEmail(c.email)}</td>
+                    <td className="px-4 py-3 text-slate-600">{c.email}</td>
                     <td className="px-4 py-3 text-slate-600">
-                      <div>DNI: {maskDni(addr?.dni)}</div>
+                      <div>DNI: {addr?.dni || "-"}</div>
                       <div className="text-[10px] text-slate-400">
-                        Tel: {maskPhone(addr?.phoneMobile || addr?.phone)}
+                        Tel: {addr?.phoneMobile || addr?.phone || "-"}
                       </div>
                     </td>
                     <td className="px-4 py-3 text-slate-600">
