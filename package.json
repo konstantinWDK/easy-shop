@@ -1,0 +1,50 @@
+{
+  "name": "easy-shop",
+  "version": "1.0.0",
+  "description": "Open-source modular e-commerce core & backoffice built with Next.js, Prisma and PostgreSQL",
+  "license": "MIT",
+  "scripts": {
+    "dev": "next dev -H 0.0.0.0 -p 3000",
+    "dev:local": "next dev -H 127.0.0.1 -p 3000",
+    "build": "prisma generate && next build",
+    "start": "next start -H 0.0.0.0 -p 3000",
+    "db:push": "prisma db push",
+    "db:studio": "prisma studio",
+    "migrate:prestashop": "tsx scripts/migrate-prestashop.ts",
+    "migrate:crm": "tsx scripts/migrate-crm.ts",
+    "db:fix-sequences": "tsx scripts/fix-sequences.ts",
+    "sync:prestashop": "tsx scripts/sync-prestashop.ts",
+    "sync:mail": "tsx scripts/sync-mail.ts",
+    "sync:catalog": "tsx scripts/sync-catalog.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.22.0",
+    "@types/three": "^0.187.0",
+    "bcryptjs": "^2.4.3",
+    "imapflow": "^1.7.8",
+    "isomorphic-dompurify": "^2.16.0",
+    "lucide-react": "^0.460.0",
+    "mailparser": "^3.14.3",
+    "mysql2": "^3.11.4",
+    "next": "^14.2.18",
+    "nodemailer": "^6.10.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.187.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/mailparser": "^3.9.0",
+    "@types/node": "^20.17.6",
+    "@types/nodemailer": "^6.4.24",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "prisma": "^5.22.0",
+    "tailwindcss": "^3.4.15",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  }
+}

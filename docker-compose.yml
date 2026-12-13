@@ -1,0 +1,25 @@
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: easyshop
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-changeme}
+      POSTGRES_DB: easyshop
+    volumes:
+      - easyshop_pgdata:/var/lib/postgresql
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      - db
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql://easyshop:${POSTGRES_PASSWORD:-changeme}@db:5432/easyshop?schema=public
+
+volumes:
+  easyshop_pgdata:

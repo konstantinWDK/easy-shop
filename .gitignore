@@ -1,0 +1,47 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# next.js
+.next/
+out/
+
+# production
+build/
+
+# misc
+.DS_Store
+*.pem
+Thumbs.db
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# env files
+.env
+.env.local
+.env.production
+.env.*.local
+
+# prisma
+prisma/migrations/
+
+# legacy media (large, served from volume in prod)
+public/legacy-media/products/
+public/legacy-media/categories/
+public/legacy-media/banners/
+public/legacy-media/attributes/
+public/legacy-media/category-logos/
+
+# IDE
+.vscode/
+.idea/
+
+*.dump
+scripts/*-dump-data.json
+scripts/extra-maps.json
+public/legacy-media/cms/
+public/legacy-media/logo/

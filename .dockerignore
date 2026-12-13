@@ -1,0 +1,13 @@
+node_modules
+.next
+.git
+.env
+.env.*
+*.md
+.vscode
+.idea
+public/legacy-media/products
+public/legacy-media/categories
+public/legacy-media/banners
+public/legacy-media/attributes
+public/legacy-media/category-logos
